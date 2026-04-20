@@ -14,16 +14,18 @@ public class Main {
 
         // Seite anzeigen
         app.get("/", ctx -> {
-            String html = "<h1>Test Gaestebuch</h1>";
-            
+            String html = "<h1>Willkommen zum Gastbuch!</h1>";
+            html += "<h2> Hinterlasse gerne eine Nachricht! </h2>";
             // Formular
             html += "<form action='/add' method='post'>";
-            html += "Name: <input type='text' name='p_name' required><br>";
-            html += "Text: <textarea name='p_msg' required></textarea><br>";
-            html += "<button type='submit'>Speichern</button>";
+            html += "<h2> Name:<br> <input type='text' name='p_name' required><br>";
+           
+            html += "<h2> Text:<br> <textarea name='p_msg' required></textarea><br>";
+
+            html += "<br> <button type='submit'>Nachricht abschicken</button>";
             html += "</form><hr>";
             
-            html += "<h3>Nachrichten:</h3>";
+            html += "<h2>Nachrichten:</h2>";
 
             try {
                 List<String> zeilen = Files.readAllLines(Paths.get(datei));
